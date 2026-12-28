@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>QuizMaster — Test your mind. Own the board.</title>
+    <meta
+      name="description"
+      content="QuizMaster is a premium quiz experience: 15 questions, 15 minutes, instant explanations, daily challenges, achievements and a personal progress dashboard."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+    <script type="module" src="/js/app.js"></script>
+  </head>
+  <body data-view="home">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <canvas id="confetti" class="confetti-canvas" aria-hidden="true"></canvas>
+
+    <header class="site-header" id="top">
+      <div class="container header__inner">
+        <a class="brand" href="#top" id="brand-link" aria-label="QuizMaster home">
+          <span class="brand__mark" aria-hidden="true">Q</span>
+          <span class="brand__text">Quiz<span>Master</span></span>
+        </a>
+
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+          <a href="#play" data-nav="home">Play</a>
+          <a href="#categories" data-nav="home">Categories</a>
+          <a href="#daily" data-nav="home">Daily</a>
+          <a href="#progress" data-nav="history">Progress</a>
+          <a href="#achievements" data-nav="home">Achievements</a>
+          <button type="button" data-action="open-profile" data-nav="profile">Profile</button>
+        </nav>
+
+        <div class="header__actions">
+          <button class="icon-button" type="button" data-theme-toggle aria-label="Switch colour theme" title="Switch theme">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.4 19.6L6 18M18 6l1.6-1.6" stroke-linecap="round" />
+            </svg>
+          </button>
+          <button class="icon-button sound-button" type="button" data-sound-toggle aria-pressed="true" aria-label="Mute sound effects" title="Sound on">
+            <svg class="sound-on" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M4 9.5h3.2L12 5.5v13L7.2 14.5H4z" />
+              <path d="M15.5 8.6a5 5 0 0 1 0 6.8M18 6a8.3 8.3 0 0 1 0 12" />
+            </svg>
+            <svg class="sound-off" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M4 9.5h3.2L12 5.5v13L7.2 14.5H4z" />
+              <path d="M16 9.5l4 5M20 9.5l-4 5" />
+            </svg>
+          </button>
+          <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============ HOME ============ -->
+      <div id="screen-home">
+        <section class="hero">
+          <div class="hero__glow" aria-hidden="true"></div>
+          <div class="hero__grain" aria-hidden="true"></div>
+          <div class="hero__lines" aria-hidden="true"></div>
+
+          <div class="container hero__inner">
+            <div class="hero__copy">
+              <p class="eyebrow eyebrow--gold reveal-1"><span class="eyebrow__dot"></span> CraftClash Tech · Internship Batch 01</p>
+              <h1 class="hero__title">
+                <span class="hero__line reveal-2">Test your mind.</span>
+                <span class="hero__line hero__line--gold reveal-3">Own the board.</span>
+              </h1>
+              <p class="hero__lead reveal-4">
+                Fifteen questions. Fifteen minutes. A quiz built like a poster and scored like a sport.
+                Focus a topic, pick your difficulty, and make your run count.
+              </p>
+              <div class="hero__actions reveal-5">
+                <button class="btn btn--gold btn--lg" type="button" data-action="play">
+                  Start the quiz <span class="btn__arrow" aria-hidden="true">→</span>
+                </button>
+                <a class="btn btn--outline btn--lg" href="#categories">Explore categories</a>
+              </div>
+              <p class="hero__note reveal-6">No sign-up. Your progress is saved on this device.</p>
+
+              <div class="hero__proof reveal-6">
+                <div>
+                  <span class="proof__value" data-stat-best>—</span>
+                  <span class="proof__label">Personal best</span>
+                </div>
+                <div>
+                  <span class="proof__value" data-stat-streak>0 days</span>
+                  <span class="proof__label">Daily streak</span>
+                </div>
+                <div>
+                  <span class="proof__value" data-stat-attempts>0</span>
+                  <span class="proof__label">Quizzes played</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero__visual">
+              <div class="orbit-badge" aria-hidden="true">
+                <svg viewBox="0 0 180 180">
+                  <defs>
+                    <path id="badge-path" d="M90,90 m-68,0 a68,68 0 1,1 136,0 a68,68 0 1,1 -136,0" />
+                  </defs>
+                  <g class="orbit-badge__ring">
+                    <text class="orbit-badge__text">
+                      <textPath href="#badge-path" startOffset="0%">QUIZMASTER · TEST YOUR MIND · OWN THE BOARD · </textPath>
+                    </text>
+                  </g>
+                  <circle cx="90" cy="90" r="45" fill="none" stroke="rgba(216,178,94,0.35)" stroke-width="1" />
+                  <text x="90" y="84" text-anchor="middle" class="orbit-badge__big">15</text>
+                  <text x="90" y="103" text-anchor="middle" class="orbit-badge__small">QUESTIONS</text>
+                </svg>
+                <span class="orbit-badge__spark">✦</span>
+              </div>
+
+              <div class="hero-card" data-tilt>
+                <div class="hero-card__sheen" aria-hidden="true"></div>
+                <div class="hero-card__head">
+                  <span class="chip">Science</span>
+                  <span class="chip chip--gold">Medium</span>
+                  <span class="hero-card__timer">14:58</span>
+                </div>
+                <p class="hero-card__q">Which part of a cell is called the powerhouse?</p>
+                <div class="hero-card__options" aria-hidden="true">
+                  <span><i>A</i> Nucleus</span>
+                  <span class="is-picked"><i>B</i> Mitochondria <b>✓</b></span>
+                  <span><i>C</i> Ribosome</span>
+                  <span><i>D</i> Vacuole</span>
+                </div>
+                <div class="hero-card__foot">
+                  <span>Question 4 of 15</span>
+                  <span class="hero-card__bar"><i></i></span>
+                </div>
+              </div>
+
+              <div class="float-card float-card--perf" data-tilt>
+                <span class="float-card__label">Accuracy</span>
+                <strong>92%</strong>
+                <span class="float-card__spark">
+                  <i style="height: 30%"></i><i style="height: 55%"></i><i style="height: 42%"></i><i style="height: 74%"></i><i style="height: 92%"></i>
+                </span>
+              </div>
+              <div class="float-card float-card--streak" data-tilt>
+                <span class="float-card__fire" aria-hidden="true">✦</span>
+                <div><strong>7</strong><span>day streak</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ticker" aria-hidden="true">
+            <div class="ticker__track">
+              <span>15 questions</span><em>✦</em><span>15 minutes</span><em>✦</em><span>50:50 lifeline</span><em>✦</em>
+              <span>Instant explanations</span><em>✦</em><span>Daily challenge</span><em>✦</em><span>Achievement badges</span><em>✦</em>
+              <span>PDF report</span><em>✦</em><span>Personal best</span><em>✦</em>
+              <span>15 questions</span><em>✦</em><span>15 minutes</span><em>✦</em><span>50:50 lifeline</span><em>✦</em>
+              <span>Instant explanations</span><em>✦</em><span>Daily challenge</span><em>✦</em><span>Achievement badges</span><em>✦</em>
+              <span>PDF report</span><em>✦</em><span>Personal best</span><em>✦</em>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--cream" id="features">
+          <div class="container">
+            <header class="section-head">
+              <p class="eyebrow">Built for a serious run</p>
+              <h2>Everything a quiz needs.<br /><em>Nothing it does not.</em></h2>
+              <p class="section-head__lead">Focus mode, lifelines, timing analytics and a report you can keep. All of it runs in your browser.</p>
+            </header>
+
+            <div class="feature-grid">
+              <article class="feature-card">
+                <span class="feature-card__num">01</span>
+                <h3>Topic focus</h3>
+                <p>Choose one of six categories or mix them. The bank filters to your topic, then fills the sheet.</p>
+              </article>
+              <article class="feature-card">
+                <span class="feature-card__num">02</span>
+                <h3>Difficulty modes</h3>
+                <p>Easy, medium, hard or mixed. Every question carries a clear level label and a fair explanation.</p>
+              </article>
+              <article class="feature-card feature-card--dark">
+                <span class="feature-card__num">03</span>
+                <h3>50:50 lifeline</h3>
+                <p>One use per quiz. Two wrong options leave the board so you can commit with confidence.</p>
+              </article>
+              <article class="feature-card">
+                <span class="feature-card__num">04</span>
+                <h3>Smart retry</h3>
+                <p>After a run, retry only the questions you missed. Your second shot is focused, not a full reset.</p>
+              </article>
+              <article class="feature-card">
+                <span class="feature-card__num">05</span>
+                <h3>Deep analytics</h3>
+                <p>Time per question, accuracy trend, streak and history. See exactly where the run turned.</p>
+              </article>
+              <article class="feature-card feature-card--gold">
+                <span class="feature-card__num">06</span>
+                <h3>Shareable report</h3>
+                <p>Download a black-and-gold PDF with every answer explained, or share a result card.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--black" id="categories">
+          <div class="container">
+            <header class="section-head section-head--split">
+              <div>
+                <p class="eyebrow eyebrow--gold">The question bank</p>
+                <h2>Pick your field.</h2>
+              </div>
+              <div class="search">
+                <label class="sr-only" for="category-search">Search quiz categories</label>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5" stroke-linecap="round"></path>
+                </svg>
+                <input id="category-search" type="search" placeholder="Search categories" autocomplete="off" />
+              </div>
+            </header>
+            <div class="category-grid" id="category-grid"></div>
+            <p class="section-foot muted">Every category holds easy, medium and hard questions. Select a card to set it as your focus.</p>
+          </div>
+        </section>
+
+        <section class="section section--cream" id="daily">
+          <div class="container daily-grid">
+            <article class="daily-card">
+              <div class="daily-card__top">
+                <span class="chip chip--dark">Daily challenge</span>
+                <span class="daily-card__date"><span id="daily-date-label"></span></span>
+              </div>
+              <h2>A fresh set,<br />every single day.</h2>
+              <p>Ten questions from across the bank, seeded by today’s date so everyone gets the same sheet. One completion keeps your streak alive.</p>
+              <p class="daily-card__status" data-daily-status>Open challenge · 10 questions · 10 minutes</p>
+              <div class="daily-card__actions">
+                <button class="btn btn--gold" type="button" data-action="start-daily">
+                  Start daily quiz <span aria-hidden="true">→</span>
+                </button>
+                <button class="btn btn--ghost btn--sm" type="button" data-action="open-profile">View profile</button>
+              </div>
+              <div class="daily-card__deco" aria-hidden="true">?</div>
+            </article>
+
+            <article class="qotd-card" id="qotd-card" data-tilt>
+              <div class="qotd-card__head">
+                <div>
+                  <p class="eyebrow eyebrow--gold">Question of the day</p>
+                  <span class="muted" data-qotd-status>One featured question every day</span>
+                </div>
+                <span class="qotd-card__date" id="qotd-date"></span>
+              </div>
+              <h3 data-qotd-question>Loading today’s question…</h3>
+              <div class="qotd-options" data-qotd-options></div>
+              <div class="qotd-feedback" data-qotd-feedback hidden></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section section--cream section--tight" id="progress">
+          <div class="container">
+            <header class="section-head section-head--split">
+              <div>
+                <p class="eyebrow" data-home-greeting>Your record</p>
+                <h2>Personal best, kept locally.</h2>
+              </div>
+              <div class="head-actions">
+                <button class="btn btn--dark" type="button" data-action="history">Open history</button>
+                <button class="btn btn--ghost" type="button" data-action="open-profile">Edit profile</button>
+              </div>
+            </header>
+
+            <div class="stat-grid">
+              <article class="stat-tile stat-tile--big">
+                <span class="stat-tile__label">Personal best</span>
+                <span class="stat-tile__value" data-stat-best>—</span>
+                <span class="stat-tile__sub" data-stat-best-sub>No attempt yet</span>
+              </article>
+              <article class="stat-tile">
+                <span class="stat-tile__label">Average accuracy</span>
+                <span class="stat-tile__value" data-stat-accuracy>—</span>
+                <span class="stat-tile__sub">Across all attempts</span>
+              </article>
+              <article class="stat-tile">
+                <span class="stat-tile__label">Streak</span>
+                <span class="stat-tile__value" data-stat-streak>0 days</span>
+                <span class="stat-tile__sub" data-stat-streak-sub>Play today to start a streak</span>
+              </article>
+              <article class="stat-tile">
+                <span class="stat-tile__label">Quizzes played</span>
+                <span class="stat-tile__value" data-stat-attempts>0</span>
+                <span class="stat-tile__sub" data-stat-attempts-sub>Your history starts here</span>
+              </article>
+            </div>
+
+            <div class="progress-grid">
+              <article class="recommend-card">
+                <p class="eyebrow eyebrow--gold">Recommended difficulty</p>
+                <div class="recommend-card__level" data-recommendation>Medium</div>
+                <p class="recommend-card__sub" data-recommendation-sub>New players start with medium. The recommendation adapts after each quiz.</p>
+                <button class="btn btn--gold btn--sm" type="button" data-action="start-recommended">Play recommended</button>
+                <div class="recommend-card__levels" aria-hidden="true">
+                  <button type="button" data-difficulty="easy">Easy</button>
+                  <button type="button" data-difficulty="medium">Medium</button>
+                  <button type="button" data-difficulty="hard">Hard</button>
+                </div>
+              </article>
+
+              <article class="saved-card">
+                <div class="saved-card__head">
+                  <div>
+                    <p class="eyebrow">Bookmarks</p>
+                    <h3>Saved questions <span class="count-pill" id="bookmark-count">0</span></h3>
+                  </div>
+                  <button class="btn btn--dark btn--sm" type="button" data-action="start-saved">Review saved</button>
+                </div>
+                <div id="bookmark-list" class="saved-list"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--black" id="achievements">
+          <div class="container">
+            <header class="section-head">
+              <p class="eyebrow eyebrow--gold">Trophy cabinet</p>
+              <h2>Badges worth chasing.</h2>
+              <p class="section-head__lead">Achievements unlock from real results: perfect runs, streaks, speed and clean play without the lifeline.</p>
+            </header>
+            <div class="achievement-grid" id="achievement-grid"></div>
+          </div>
+        </section>
+
+        <section class="cta-band">
+          <div class="container cta-band__inner">
+            <div>
+              <p class="eyebrow eyebrow--gold">The board is open</p>
+              <h2>Fifteen questions.<br />One clean shot.</h2>
+            </div>
+            <button class="btn btn--gold btn--lg" type="button" data-action="play">Start the quiz <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============ QUIZ ============ -->
+      <section class="screen quiz-screen" id="screen-quiz" hidden aria-label="Quiz">
+        <div class="container quiz-shell">
+          <header class="quiz-head">
+            <div class="quiz-meta">
+              <span class="chip" data-quiz-category>Mixed topics</span>
+              <span class="chip chip--gold" data-quiz-difficulty>Mixed difficulty</span>
+              <span class="chip chip--ghost" data-quiz-mode>Standard quiz</span>
+            </div>
+            <div class="timer" data-timer aria-live="off" aria-label="Time remaining">
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                <circle cx="12" cy="12.5" r="8"></circle><path d="M12 8.5v4.3l2.8 1.7M9.5 2.5h5"></path>
+              </svg>
+              <span data-timer-text>15:00</span>
+            </div>
+          </header>
+
+          <div class="quiz-progress">
+            <div class="quiz-progress__labels">
+              <span>Question <b data-quiz-number>1</b> of <span data-quiz-total>15</span></span>
+              <span data-quiz-answered>0 answered</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100">
+              <i data-progress-bar style="width: 3%"></i>
+            </div>
+          </div>
+
+          <article class="question-card" data-question-card>
+            <div class="question-card__top">
+              <span class="difficulty-badge" data-question-difficulty>Medium</span>
+              <button class="bookmark-button" type="button" data-bookmark aria-pressed="false">
+                <span class="bookmark-button__star" aria-hidden="true">☆</span>
+                <span data-bookmark-label>Bookmark</span>
+                <kbd>B</kbd>
+              </button>
+            </div>
+
+            <h1 class="question-card__title" data-question-text></h1>
+
+            <div class="options" data-options role="radiogroup" aria-label="Answer options"></div>
+
+            <footer class="question-card__foot">
+              <div class="lifeline">
+                <button class="lifeline-button" type="button" data-fifty>
+                  <span class="lifeline-button__icon" aria-hidden="true">½</span>
+                  50:50
+                  <span class="lifeline-button__count" data-fifty-count>1 left</span>
+                  <kbd>F</kbd>
+                </button>
+                <span class="key-hint">Keys <kbd>1</kbd>–<kbd>4</kbd> select · <kbd>B</kbd> saves · <kbd>F</kbd> 50:50</span>
+              </div>
+              <button class="btn btn--gold btn--lg" type="button" data-next>Next question <span aria-hidden="true">→</span></button>
+            </footer>
+          </article>
+
+          <p class="quiz-foot-note">This quiz only moves forward. You cannot return to a previous question.</p>
+        </div>
+      </section>
+
+      <!-- ============ RESULT ============ -->
+      <section class="screen result-screen" id="screen-result" hidden aria-label="Quiz result">
+        <div class="container">
+          <header class="result-head">
+            <p class="eyebrow eyebrow--gold" data-result-mode>Standard quiz</p>
+            <h1 data-result-title>Well played.</h1>
+            <p data-result-message></p>
+          </header>
+
+          <div class="result-grid">
+            <article class="result-card">
+              <div class="result-card__meta">
+                <span class="chip" data-result-category>Mixed topics</span>
+                <span class="chip chip--ghost" data-result-difficulty>Mixed difficulty</span>
+                <span class="result-card__date" data-result-date></span>
+              </div>
+
+              <div class="score-ring" data-score-ring>
+                <svg viewBox="0 0 200 200" aria-hidden="true">
+                  <circle class="score-ring__track" cx="100" cy="100" r="86"></circle>
+                  <circle class="score-ring__value" cx="100" cy="100" r="86"></circle>
+                </svg>
+                <div class="score-ring__center">
+                  <span class="score-ring__pct"><span data-result-percentage>0</span><small>%</small></span>
+                  <span class="score-ring__caption">accuracy</span>
+                </div>
+              </div>
+
+              <p class="result-score-line"><b data-result-score>0</b><span>/</span><span data-result-total>15</span> correct</p>
+              <p class="result-best" id="result-best-note">Your first result is now your personal best.</p>
+
+              <div class="result-stats">
+                <div class="result-stat"><span class="result-stat__value" data-result-correct>0</span><span class="result-stat__label">Correct</span></div>
+                <div class="result-stat"><span class="result-stat__value" data-result-incorrect>0</span><span class="result-stat__label">Incorrect</span></div>
+                <div class="result-stat"><span class="result-stat__value" data-result-unanswered>0</span><span class="result-stat__label">Unanswered</span></div>
+                <div class="result-stat"><span class="result-stat__value" data-result-time>0s</span><span class="result-stat__label">Time taken</span></div>
+              </div>
+
+              <div class="result-actions">
+                <button class="btn btn--gold" type="button" data-action="review">Review answers</button>
+                <button class="btn btn--dark" type="button" data-action="pdf">Download PDF</button>
+                <button class="btn btn--dark" type="button" data-action="share">Share result</button>
+                <button class="btn btn--ghost" type="button" data-action="retry">Retry incorrect</button>
+                <button class="btn btn--ghost" type="button" data-action="restart">Restart quiz</button>
+                <button class="btn btn--ghost" type="button" data-action="home">Return home</button>
+              </div>
+            </article>
+
+            <aside class="result-side">
+              <section class="result-panel">
+                <div class="result-panel__head">
+                  <h2>Badges</h2>
+                  <span class="muted">Unlocked by this profile</span>
+                </div>
+                <div id="result-badges" class="result-badges"></div>
+              </section>
+              <section class="result-panel">
+                <div id="result-chart" class="chart-box"></div>
+              </section>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ REVIEW ============ -->
+      <section class="screen review-screen" id="screen-review" hidden aria-label="Answer review">
+        <div class="container">
+          <header class="page-head">
+            <p class="eyebrow eyebrow--gold">Answer review</p>
+            <h1 id="review-title">Review</h1>
+            <p id="review-subtitle">Every answer, with the reason behind it.</p>
+          </header>
+
+          <div class="review-toolbar">
+            <div class="filters" role="group" aria-label="Filter reviewed questions">
+              <button class="filter is-active" type="button" data-filter="all">All <span data-filter-count>0</span></button>
+              <button class="filter" type="button" data-filter="correct">Correct <span data-filter-count>0</span></button>
+              <button class="filter" type="button" data-filter="incorrect">Incorrect <span data-filter-count>0</span></button>
+              <button class="filter" type="button" data-filter="skipped">Skipped <span data-filter-count>0</span></button>
+            </div>
+            <div class="review-toolbar__actions">
+              <button class="btn btn--dark btn--sm" type="button" data-action="result">Result overview</button>
+              <button class="btn btn--dark btn--sm" type="button" data-action="retry">Retry incorrect</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-action="home">Back home</button>
+            </div>
+          </div>
+
+          <div class="review-list" id="review-list"></div>
+        </div>
+      </section>
+
+      <!-- ============ HISTORY ============ -->
+      <section class="screen history-screen" id="screen-history" hidden aria-label="Quiz history dashboard">
+        <div class="container">
+          <header class="page-head page-head--split">
+            <div>
+              <p class="eyebrow eyebrow--gold">Progress dashboard</p>
+              <h1>Your quiz history.</h1>
+              <p>Defined by every attempt, saved on this device.</p>
+            </div>
+            <div class="head-actions">
+              <button class="btn btn--gold" type="button" data-action="play">New quiz</button>
+              <button class="btn btn--ghost" type="button" data-action="home">Home</button>
+            </div>
+          </header>
+
+          <div class="stat-grid" id="history-tiles"></div>
+
+          <section class="panel chart-panel">
+            <div class="panel__head">
+              <div>
+                <h2>Performance trend</h2>
+                <p>Percentage for your last ten attempts.</p>
+              </div>
+              <span class="chip chip--ghost">Last 10</span>
+            </div>
+            <div id="history-chart" class="chart-box"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head">
+              <div>
+                <h2>All attempts</h2>
+                <p>Open any attempt to review the answers.</p>
+              </div>
+            </div>
+            <div id="history-list" class="history-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer__grid">
+        <div class="footer__brand">
+          <a class="brand brand--light" href="#top" aria-label="QuizMaster home">
+            <span class="brand__mark" aria-hidden="true">Q</span>
+            <span class="brand__text">Quiz<span>Master</span></span>
+          </a>
+          <p>A premium quiz experience built with HTML, CSS and vanilla JavaScript.</p>
+        </div>
+        <div class="footer__col">
+          <h3>Play</h3>
+          <button type="button" data-footer-link="categories">Categories</button>
+          <button type="button" data-footer-link="daily">Daily challenge</button>
+          <button type="button" data-footer-link="achievements">Achievements</button>
+          <button type="button" data-action="open-profile">Profile</button>
+        </div>
+        <div class="footer__col">
+          <h3>Progress</h3>
+          <button type="button" data-action="history">History dashboard</button>
+          <button type="button" data-footer-link="progress">Personal best</button>
+          <button type="button" data-action="review">Last result</button>
+          <button type="button" data-action="pdf">Download report</button>
+        </div>
+        <div class="footer__col">
+          <h3>About</h3>
+          <p>CraftClash Tech<br />Web Development Internship<br />Batch 01</p>
+          <p class="footer__fine">© <span id="year">2026</span> QuizMaster</p>
+        </div>
+      </div>
+      <div class="container footer__base">
+        <span>Made for the love of the question.</span>
+        <button type="button" data-sound-toggle class="footer__sound"><span data-sound-label>Sound on</span></button>
+      </div>
+    </footer>
+
+    <!-- ============ SETUP MODAL ============ -->
+    <div class="modal" id="setup-modal" role="dialog" aria-modal="true" aria-labelledby="setup-title" aria-hidden="true">
+      <div class="modal__backdrop"></div>
+      <div class="modal__panel modal__panel--setup">
+        <button class="modal__close" type="button" data-action="close-setup" aria-label="Close setup">×</button>
+        <p class="eyebrow eyebrow--gold">Before you begin</p>
+        <h2 id="setup-title">Set up your run.</h2>
+        <p class="modal__lead">The default quiz is 15 questions in 15 minutes. Adjust the sheet below, or keep it and go.</p>
+
+        <ol class="instructions">
+          <li>One question at a time. Four options, one correct answer.</li>
+          <li>The quiz only moves forward. Select an answer before you continue.</li>
+          <li>Correct answer: +1 point. Incorrect or unanswered: 0 points.</li>
+          <li>When the timer reaches zero, your quiz is submitted automatically.</li>
+          <li>Use 50:50 once, bookmark any question, and review everything after.</li>
+        </ol>
+
+        <div class="setup-fields">
+          <label class="field">
+            <span class="field__label">Player name</span>
+            <input id="setup-name" type="text" maxlength="24" placeholder="Your name" autocomplete="nickname" />
+          </label>
+
+          <fieldset class="field field--choice">
+            <legend class="field__label">Quiz length</legend>
+            <div class="segmented" id="setup-length">
+              <label><input type="radio" name="length" value="5" /><span>5</span></label>
+              <label><input type="radio" name="length" value="10" /><span>10</span></label>
+              <label><input type="radio" name="length" value="15" checked /><span>15 <small>default</small></span></label>
+            </div>
+          </fieldset>
+
+          <label class="field">
+            <span class="field__label">Topic focus</span>
+            <select id="setup-category">
+              <option value="all">Mixed topics</option>
+            </select>
+          </label>
+
+          <fieldset class="field field--choice">
+            <legend class="field__label">Difficulty</legend>
+            <div class="segmented segmented--four" id="setup-difficulty">
+              <label><input type="radio" name="difficulty" value="easy" /><span>Easy</span></label>
+              <label><input type="radio" name="difficulty" value="medium" /><span>Medium</span></label>
+              <label><input type="radio" name="difficulty" value="hard" /><span>Hard</span></label>
+              <label><input type="radio" name="difficulty" value="mixed" checked /><span>Mixed</span></label>
+            </div>
+          </fieldset>
+
+          <label class="field">
+            <span class="field__label">Timer</span>
+            <select id="setup-duration">
+              <option value="5">5 minutes</option>
+              <option value="10">10 minutes</option>
+              <option value="15">15 minutes</option>
+              <option value="20">20 minutes</option>
+              <option value="30">30 minutes</option>
+            </select>
+          </label>
+        </div>
+
+        <input type="hidden" id="setup-mode" value="standard" />
+        <p class="setup-summary" id="setup-summary"></p>
+        <p class="form-error" id="setup-error" hidden></p>
+
+        <div class="modal__actions">
+          <button class="btn btn--gold btn--lg" type="button" data-action="start-quiz">Begin quiz <span aria-hidden="true">→</span></button>
+          <button class="btn btn--ghost" type="button" data-action="close-setup">Cancel</button>
+        </div>
+        <p class="modal__fine">Random question order is always on. Keyboard: 1–4 select, B bookmarks, F uses 50:50.</p>
+      </div>
+    </div>
+
+    <!-- ============ PROFILE MODAL ============ -->
+    <div class="modal" id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-title" aria-hidden="true">
+      <div class="modal__backdrop"></div>
+      <div class="modal__panel modal__panel--profile">
+        <button class="modal__close" type="button" data-action="close-profile" aria-label="Close profile">×</button>
+        <p class="eyebrow eyebrow--gold">Local profile</p>
+        <h2 id="profile-title">Your preferences.</h2>
+        <p class="modal__lead">Stored only in this browser. No account, no sign-up.</p>
+
+        <div class="setup-fields">
+          <label class="field">
+            <span class="field__label">Username</span>
+            <input id="profile-name" type="text" maxlength="24" placeholder="Player" autocomplete="nickname" />
+          </label>
+
+          <label class="field">
+            <span class="field__label">Preferred category</span>
+            <select id="profile-category">
+              <option value="all">Mixed topics</option>
+            </select>
+          </label>
+
+          <div class="field">
+            <span class="field__label">Theme preference</span>
+            <div class="theme-choice" role="group" aria-label="Theme preference">
+              <button type="button" data-set-theme="dark">Dark</button>
+              <button type="button" data-set-theme="light">Light</button>
+              <button type="button" data-set-theme="system">System</button>
+            </div>
+          </div>
+
+          <label class="switch">
+            <input type="checkbox" id="profile-sound" />
+            <span class="switch__track" aria-hidden="true"></span>
+            <span class="switch__label">Sound effects</span>
+          </label>
+        </div>
+
+        <p class="form-error" id="profile-error" hidden></p>
+        <div class="modal__actions">
+          <button class="btn btn--gold" type="button" data-action="save-profile">Save profile</button>
+          <button class="btn btn--ghost" type="button" data-action="close-profile">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ SHARE MODAL ============ -->
+    <div class="modal" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-title" aria-hidden="true">
+      <div class="modal__backdrop"></div>
+      <div class="modal__panel modal__panel--share">
+        <button class="modal__close" type="button" data-action="close-share" aria-label="Close share card">×</button>
+        <p class="eyebrow eyebrow--gold">Share your run</p>
+        <h2 id="share-title">Result card.</h2>
+        <img id="share-preview" class="share-preview" alt="Your result card" />
+        <div class="modal__actions modal__actions--wrap">
+          <button class="btn btn--gold" type="button" data-action="share-native" id="share-native" hidden>Share image</button>
+          <button class="btn btn--dark" type="button" data-action="download-card">Download image</button>
+          <button class="btn btn--ghost" type="button" data-action="copy-share">Copy summary</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ POPUP ============ -->
+    <div class="popup" id="popup" role="alertdialog" aria-modal="false" aria-labelledby="popup-title" aria-hidden="true" data-tone="notice">
+      <span class="popup__icon" aria-hidden="true">!</span>
+      <div class="popup__body">
+        <strong id="popup-title" data-popup-title>Hold on</strong>
+        <p data-popup-text></p>
+      </div>
+      <button class="popup__ok" type="button" data-popup-ok>Got it</button>
+    </div>
+
+    <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+    <div id="print-report" class="print-report" aria-hidden="true"></div>
+
+    <noscript>
+      <p class="noscript">QuizMaster needs JavaScript to run. Please enable it in your browser.</p>
+    </noscript>
+  </body>
+</html>

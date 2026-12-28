@@ -1,0 +1,697 @@
+/* ============================================================
+   QuizMaster — responsive rules
+   ============================================================ */
+
+@media (max-width: 1120px) {
+  .container {
+    width: calc(100% - 44px);
+  }
+
+  .hero__inner {
+    gap: 34px;
+  }
+
+  .hero__title {
+    font-size: clamp(2.7rem, 6vw, 4.6rem);
+  }
+
+  .hero__visual {
+    min-height: 430px;
+  }
+
+  .orbit-badge {
+    width: 124px;
+    height: 124px;
+    right: -6px;
+  }
+
+  .float-card--perf {
+    left: -6px;
+  }
+
+  .main-nav a,
+  .main-nav button {
+    padding: 9px 9px;
+    font-size: 0.82rem;
+  }
+
+  .stat-grid {
+    grid-template-columns: 1.2fr 1fr 1fr;
+  }
+
+  .stat-grid .stat-tile:last-child {
+    grid-column: span 3;
+  }
+
+  .result-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .result-side {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 980px) {
+  .main-nav {
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    z-index: 95;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 14px 22px 22px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--surface-line);
+    box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3);
+  }
+
+  body.nav-open .main-nav {
+    display: flex;
+    animation: menu-in 0.25s var(--ease) both;
+  }
+
+  .main-nav a,
+  .main-nav button {
+    padding: 12px 10px;
+    font-size: 0.95rem;
+    text-align: left;
+    border-radius: 10px;
+  }
+
+  .main-nav a::after {
+    display: none;
+  }
+
+  .main-nav a:hover,
+  .main-nav button:hover {
+    background: rgba(216, 178, 94, 0.07);
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  body.nav-open .nav-toggle span:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+  }
+
+  body.nav-open .nav-toggle span:nth-child(2) {
+    opacity: 0;
+  }
+
+  body.nav-open .nav-toggle span:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+  }
+
+  .hero {
+    padding-top: 56px;
+  }
+
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding-bottom: 64px;
+  }
+
+  .hero__title {
+    font-size: clamp(3rem, 9vw, 5rem);
+  }
+
+  .hero__lead {
+    max-width: 56ch;
+  }
+
+  .hero__visual {
+    min-height: 440px;
+    max-width: 520px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .hero-card {
+    width: min(420px, calc(100% - 60px));
+  }
+
+  .section {
+    padding: 78px 0;
+  }
+
+  .section--tight {
+    padding-top: 8px;
+  }
+
+  .feature-grid,
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .daily-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat-grid .stat-tile:last-child {
+    grid-column: auto;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .question-card {
+    padding: 32px 30px 28px;
+  }
+
+  .result-side {
+    grid-template-columns: 1fr;
+  }
+
+  .history-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'main score'
+      'bar bar'
+      'button button';
+    gap: 10px 14px;
+  }
+
+  .history-row__main {
+    grid-area: main;
+  }
+
+  .history-row__score {
+    grid-area: score;
+  }
+
+  .history-row__bar {
+    grid-area: bar;
+  }
+
+  .history-row .btn {
+    grid-area: button;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 760px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  :root {
+    --header-h: 66px;
+  }
+
+  .hero {
+    padding-top: 44px;
+  }
+
+  .hero__title {
+    font-size: clamp(2.6rem, 11vw, 4rem);
+  }
+
+  .hero__lead {
+    font-size: 0.95rem;
+  }
+
+  .hero__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  .hero__proof {
+    gap: 22px;
+    margin-top: 32px;
+  }
+
+  .proof__value {
+    font-size: 1.35rem;
+  }
+
+  .hero__visual {
+    min-height: 400px;
+  }
+
+  .hero-card {
+    width: calc(100% - 36px);
+    padding: 22px 20px 18px;
+  }
+
+  .hero-card__q {
+    font-size: 1.15rem;
+  }
+
+  .hero-card__options > span {
+    padding: 9px 11px;
+    font-size: 0.76rem;
+  }
+
+  .orbit-badge {
+    width: 102px;
+    height: 102px;
+    top: -18px;
+    right: -4px;
+  }
+
+  .orbit-badge__big {
+    font-size: 27px;
+  }
+
+  .float-card--perf {
+    left: -4px;
+    bottom: 42px;
+    padding: 10px 13px;
+  }
+
+  .float-card--streak {
+    right: -2px;
+    bottom: -4px;
+  }
+
+  .float-card--perf strong {
+    font-size: 1.25rem;
+  }
+
+  .ticker {
+    padding: 12px 0;
+  }
+
+  .ticker span {
+    font-size: 0.64rem;
+  }
+
+  .section {
+    padding: 62px 0;
+  }
+
+  .section-head {
+    margin-bottom: 34px;
+  }
+
+  .section-head--split {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .search {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .feature-grid,
+  .category-grid,
+  .achievement-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-card {
+    padding: 24px 22px 26px;
+  }
+
+  .feature-card__num {
+    margin-bottom: 20px;
+  }
+
+  .category-card {
+    padding: 24px 22px;
+  }
+
+  .daily-card,
+  .qotd-card {
+    padding: 28px 22px;
+  }
+
+  .daily-card h2 {
+    font-size: 2rem;
+  }
+
+  .daily-card__deco {
+    font-size: 15rem;
+    bottom: -44px;
+  }
+
+  .stat-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat-tile {
+    padding: 18px 16px;
+  }
+
+  .stat-tile__value {
+    font-size: 1.55rem;
+  }
+
+  .stat-tile__sub {
+    font-size: 0.68rem;
+  }
+
+  .saved-card,
+  .recommend-card {
+    padding: 22px 20px;
+  }
+
+  .saved-card__head {
+    flex-direction: column;
+  }
+
+  .achievement-grid {
+    max-height: none;
+  }
+
+  .cta-band {
+    padding: 58px 0;
+  }
+
+  .cta-band__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cta-band__inner .btn {
+    width: 100%;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .footer__base {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .site-footer {
+    padding-top: 48px;
+  }
+
+  /* screens */
+  .screen {
+    padding: 32px 0 68px;
+  }
+
+  .quiz-screen {
+    padding-top: 24px;
+  }
+
+  .quiz-head {
+    gap: 10px;
+  }
+
+  .quiz-meta .chip {
+    font-size: 0.6rem;
+    padding: 4px 9px;
+  }
+
+  .timer {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+
+  .question-card {
+    padding: 24px 18px 22px;
+    border-radius: 22px;
+  }
+
+  .question-card__title {
+    font-size: clamp(1.25rem, 5.6vw, 1.6rem);
+    margin-bottom: 20px;
+  }
+
+  .option {
+    padding: 13px 14px;
+    font-size: 0.86rem;
+    gap: 11px;
+  }
+
+  .bookmark-button kbd,
+  .lifeline-button kbd,
+  .key-hint {
+    display: none;
+  }
+
+  .question-card__foot {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .question-card__foot .btn {
+    width: 100%;
+    order: -1;
+  }
+
+  .lifeline {
+    justify-content: space-between;
+  }
+
+  .result-head {
+    margin-bottom: 26px;
+  }
+
+  .result-head h1 {
+    font-size: clamp(2.1rem, 9vw, 3rem);
+  }
+
+  .result-card {
+    padding: 24px 18px 22px;
+    border-radius: 22px;
+  }
+
+  .result-card__date {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .score-ring {
+    width: 176px;
+    height: 176px;
+  }
+
+  .score-ring__pct {
+    font-size: 2.5rem;
+  }
+
+  .result-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .result-actions {
+    flex-direction: column;
+  }
+
+  .result-actions .btn {
+    width: 100%;
+  }
+
+  .result-panel {
+    padding: 20px 16px;
+  }
+
+  .badge-card small {
+    font-size: 0.65rem;
+  }
+
+  .chart-head {
+    flex-direction: column;
+  }
+
+  .review-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filters {
+    justify-content: space-between;
+  }
+
+  .filter {
+    flex: 1;
+    justify-content: center;
+    padding: 7px 8px;
+    font-size: 0.7rem;
+  }
+
+  .review-toolbar__actions {
+    width: 100%;
+  }
+
+  .review-toolbar__actions .btn {
+    flex: 1;
+  }
+
+  .review-card {
+    padding: 18px 16px;
+  }
+
+  .review-card h3 {
+    font-size: 1.05rem;
+  }
+
+  .review-answer-row {
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .review-label {
+    width: auto;
+  }
+
+  .explanation {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .panel {
+    padding: 20px 16px;
+  }
+
+  .history-screen .page-head--split {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .history-row {
+    padding: 12px;
+  }
+
+  /* modals */
+  .modal {
+    padding: 12px;
+    align-items: end;
+  }
+
+  .modal__panel {
+    padding: 28px 20px 24px;
+    max-height: calc(100vh - 24px);
+    border-radius: 22px;
+  }
+
+  .setup-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .modal__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .modal__actions .btn {
+    width: 100%;
+  }
+
+  .popup {
+    bottom: 16px;
+    padding: 13px 14px;
+    flex-wrap: wrap;
+  }
+
+  .popup__ok {
+    margin-left: 43px;
+  }
+
+  .toasts {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+  }
+
+  .search {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand__text {
+    font-size: 1.08rem;
+  }
+
+  .header__actions {
+    gap: 5px;
+  }
+
+  .icon-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .hero__title {
+    font-size: 2.45rem;
+  }
+
+  .hero__proof {
+    gap: 14px;
+    justify-content: space-between;
+  }
+
+  .proof__value {
+    font-size: 1.15rem;
+  }
+
+  .proof__label {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+  }
+
+  .float-card--perf {
+    display: none;
+  }
+
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-grid .stat-tile:last-child {
+    grid-column: auto;
+  }
+
+  .segmented--four span {
+    font-size: 0.64rem;
+  }
+
+  .filter span {
+    display: none;
+  }
+
+  .daily-card__actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .daily-card__actions .btn {
+    width: 100%;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
